@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b3a">
+<meta name="description" content="WishDay : partagez vos souhaits de Noël personnalisés.">
+<title>WishDay - Joyeux Noël 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="neige"></canvas>
+
+<main>
+
+    <div class="sapin">🎄</div>
+
+    <h1>Joyeux Noël</h1>
+
+    <div class="nom" id="nom"></div>
+
+    <p class="msg" id="msg">
+        Que la magie de Noël illumine ton cœur et ta maison.
+        Je te souhaite de la joie, la paix, la santé et beaucoup
+        d’amour auprès de ceux qui te sont chers. 🎁✨
+    </p>
+
+    <section class="cree">
+
+        <h2>Crée ton propre souhait de Noël</h2>
+
+        <input
+            id="saisie"
+            type="text"
+            maxlength="30"
+            placeholder="Écris ton prénom ici"
+        >
+
+        <button class="rouge" id="creer">
+            Créer mon lien
+        </button>
+
+        <p id="lien"></p>
+
+        <a
+            class="btn vert"
+            id="wa"
+            href="#"
+            target="_blank"
+            rel="noopener"
+        >
+            Partager sur WhatsApp
+        </a>
+
+        <button class="gris" id="copier">
+            Copier le lien
+        </button>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
