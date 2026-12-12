@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyeux Noël 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nuit:#0d1b3a;--nuit2:#1d3a6b;--or:#f5c542;--rouge:#d6303a;--neige:#fdfcf7;--vert:#1f8a4c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--neige);background:radial-gradient(circle at 50% 0%,var(--nuit2),var(--nuit) 70%);overflow-x:hidden;text-align:center;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;max-width:520px;margin:0 auto;padding:40px 0 60px}
+.sapin{font-size:90px;animation:bal 3s ease-in-out infinite}
+@keyframes bal{50%{transform:rotate(4deg) scale(1.05)}}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(56px,16vw,92px);color:var(--or);text-shadow:0 0 18px rgba(245,197,66,.6);line-height:1.1}
+.nom{font-family:"Great Vibes",cursive;font-size:clamp(44px,12vw,70px);margin:8px 0 18px;min-height:1.2em}
+.nom span{display:inline-block;opacity:0;transform:translateY(20px);animation:up .5s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.de{font-size:15px;opacity:.85;margin-bottom:10px}
+.msg{font-size:18px;line-height:1.7;background:rgba(255,255,255,.07);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:20px}
+.cree{margin-top:36px;background:rgba(0,0,0,.25);border-radius:18px;padding:20px}
+.cree h2{font-size:18px;margin-bottom:12px}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--or);background:var(--neige);color:#222;font:inherit;font-size:17px;margin-bottom:10px}
+button,.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;font:700 17px Nunito,sans-serif;cursor:pointer;color:#fff;text-decoration:none;margin-top:8px}
+.rouge{background:var(--rouge)}.vert{background:#25d366}.gris{background:var(--nuit2)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#lien{display:none;word-break:break-all;font-size:14px;margin-top:10px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.nom span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="neige"></canvas>
+<main>
+  <div class="sapin">🎄</div>
+  <h1>Joyeux Noël</h1>
+  <div class="nom" id="nom"></div>
+  <p class="msg" id="msg">Que la magie de Noël illumine ton cœur et ta maison. Je te souhaite de la joie, la paix, la santé et beaucoup d’amour auprès de ceux qui te sont chers. 🎁✨</p>
+
+  <section class="cree">
+    <h2>Crée ton propre souhait de Noël</h2>
+    <input id="saisie" type="text" maxlength="30" placeholder="Écris ton prénom ici">
+    <button class="rouge" id="creer">Créer mon lien</button>
+    <p id="lien"></p>
+    <a class="btn vert" id="wa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+    <button class="gris" id="copier">Copier le lien</button>
+  </section>
+</main>
+<script>
+const p=new URLSearchParams(location.search);
+let nom=(p.get("n")||decodeURIComponent(location.hash.slice(1))||"").trim().slice(0,30);
+const zone=document.getElementById("nom");
+function afficher(t){zone.innerHTML="";[...t].forEach((c,i)=>{const s=document.createElement("span");s.textContent=c===" "?"\u00a0":c;s.style.animationDelay=(i*.08)+"s";zone.appendChild(s)})}
+afficher(nom?"De la part de "+nom:"À toi et ta famille");
+// ⚠️ Mets ici l'adresse de ton site une fois en ligne (ex : https://jpshop.netlify.app/)
+const SITE_URL="https://tonsite.netlify.app/";
+function base(){return location.protocol.startsWith("http")?location.origin+location.pathname:SITE_URL}
+function lien(n){return base()+"?n="+encodeURIComponent(n)}
+function nomSaisi(){return document.getElementById("saisie").value.trim()}
+function nomActuel(){return nomSaisi()||nom}
+const L=document.getElementById("lien");
+function montrer(n){L.textContent=lien(n);L.style.display="block"}
+document.getElementById("creer").onclick=()=>{const n=nomSaisi();if(!n){alerte("Écris d’abord ton prénom");return}
+ montrer(n);afficher("De la part de "+n)};
+function alerte(t){L.textContent=t;L.style.display="block";document.getElementById("saisie").focus()}
+document.getElementById("wa").onclick=e=>{e.preventDefault();const n=nomActuel();if(!n){alerte("Écris d’abord ton prénom");return}
+ montrer(n);const t="🎄 "+n+" t’a envoyé un souhait de Noël spécial ! Ouvre vite : "+lien(n);
+ const url="https://wa.me/?text="+encodeURIComponent(t);
+ const w=window.open(url,"_blank");if(!w)location.href=url};
+document.getElementById("copier").onclick=e=>{const n=nomActuel();if(!n){alerte("Écris d’abord ton prénom");return}
+ montrer(n);const txt=lien(n),b=e.target;
+ const ok=()=>b.textContent="Lien copié ✓";
+ const secours=()=>{const z=document.createElement("textarea");z.value=txt;z.style.position="fixed";z.style.opacity="0";document.body.appendChild(z);z.select();
+  let r=false;try{r=document.execCommand("copy")}catch(_){}z.remove();r?ok():b.textContent="Appuie longuement sur le lien pour le copier"};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,secours);else secours()};
+// Neige
+const cv=document.getElementById("neige"),cx=cv.getContext("2d");let F=[];
+function taille(){cv.width=innerWidth;cv.height=innerHeight}taille();addEventListener("resize",taille);
+for(let i=0;i<90;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,v:Math.random()*1+.5});
+(function boucle(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.85)";
+ F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(f.y/40)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(boucle)})();
+</script>
+</body>
+</html>
