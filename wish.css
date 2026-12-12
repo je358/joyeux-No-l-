@@ -1,0 +1,177 @@
+
+:root {
+    color-scheme: dark;
+    --nuit: #0d1b3a;
+    --nuit2: #1d3a6b;
+    --or: #f5c542;
+    --rouge: #d6303a;
+    --neige: #fdfcf7;
+    --vert: #1f8a4c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Nunito, system-ui, sans-serif;
+    color: var(--neige);
+    background: radial-gradient(
+        circle at 50% 0%,
+        var(--nuit2),
+        var(--nuit) 70%
+    );
+    overflow-x: hidden;
+    text-align: center;
+    padding: env(safe-area-inset-top, 0) 16px
+             env(safe-area-inset-bottom, 0);
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+main {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+.sapin {
+    font-size: 90px;
+    animation: bal 3s ease-in-out infinite;
+}
+
+@keyframes bal {
+    50% {
+        transform: rotate(4deg) scale(1.05);
+    }
+}
+
+h1 {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: clamp(56px, 16vw, 92px);
+    color: var(--or);
+    text-shadow: 0 0 18px rgba(245,197,66,.6);
+    line-height: 1.1;
+}
+
+.nom {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(44px, 12vw, 70px);
+    margin: 8px 0 18px;
+    min-height: 1.2em;
+}
+
+.nom span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: up .5s forwards;
+}
+
+@keyframes up {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.de {
+    font-size: 15px;
+    opacity: .85;
+    margin-bottom: 10px;
+}
+
+.msg {
+    font-size: 18px;
+    line-height: 1.7;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(245,197,66,.35);
+    border-radius: 18px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+
+.cree {
+    margin-top: 36px;
+    background: rgba(0,0,0,.25);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.cree h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid var(--or);
+    background: var(--neige);
+    color: #222;
+    font: inherit;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+button, .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    font: 700 17px Nunito, sans-serif;
+    cursor: pointer;
+    color: #fff;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.rouge {
+    background: var(--rouge);
+}
+
+.vert {
+    background: #25d366;
+}
+
+.gris {
+    background: var(--nuit2);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--or);
+    outline-offset: 2px;
+}
+
+#lien {
+    display: none;
+    word-break: break-all;
+    font-size: 14px;
+    margin-top: 10px;
+    opacity: .85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+
+    .nom span {
+        opacity: 1;
+        transform: none;
+    }
+}
